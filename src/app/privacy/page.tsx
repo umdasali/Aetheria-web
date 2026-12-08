@@ -3,7 +3,7 @@ import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { apps } from "@/lib/apps";
 import { breadcrumbLd, graph } from "@/lib/schema";
-import { BROWSER_PRIVACY_URL, CONTACT_EMAIL } from "@/lib/site";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy at ZiriVerse",
@@ -31,18 +31,18 @@ export default function Privacy() {
             <li key={a.slug} className="glass rounded-3xl p-6">
               <h2 className="text-xl font-semibold"><Link href={`/apps/${a.slug}`} className="hover:underline">{a.name}</Link></h2>
               <p className="mt-2 leading-relaxed text-muted">{rows[a.slug]}</p>
-              {a.privacyUrl ? (
+              {a.privacyPath ? (
+                <Link href={a.privacyPath} className="mt-3 inline-block py-1 text-sm font-semibold text-teal hover:underline">Read the full {a.name} privacy policy</Link>
+              ) : a.privacyUrl ? (
                 <a href={a.privacyUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block py-1 text-sm font-semibold text-teal hover:underline">Read the full {a.name} privacy policy</a>
-              ) : (
-                <p className="mt-3 text-sm text-muted">Full policy will be published at launch.</p>
-              )}
+              ) : null}
             </li>
           ))}
         </ul>
         <p className="mt-10 text-muted">
           Questions? Email <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink underline underline-offset-4">{CONTACT_EMAIL}</a>.
         </p>
-        <p className="sr-only"><a href={BROWSER_PRIVACY_URL}>Ziri Browser privacy policy</a></p>
+        
       </div>
     </>
   );

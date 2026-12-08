@@ -73,6 +73,9 @@ export default async function AppPage({ params }: Props) {
                   ) : (
                     <a href={`mailto:${CONTACT_EMAIL}?subject=Notify me: ${app.name}`} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-bg transition hover:bg-white">Notify me at launch <Arrow /></a>
                   )}
+                  {app.privacyPath && (
+                    <Link href={app.privacyPath} className="glass inline-flex items-center rounded-full px-6 py-3.5 font-semibold transition hover:bg-white/10">Privacy policy</Link>
+                  )}
                   {app.privacyUrl && (
                     <a href={app.privacyUrl} target="_blank" rel="noopener noreferrer" className="glass inline-flex items-center rounded-full px-6 py-3.5 font-semibold transition hover:bg-white/10">Privacy policy</a>
                   )}

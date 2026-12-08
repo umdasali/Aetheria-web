@@ -11,6 +11,7 @@ export type AppEntry = {
   faqs: Faq[];
   playUrl?: string;
   privacyUrl?: string;
+  privacyPath?: string;
   accent: string;
   icon: string;
   seoTitle: string;
@@ -84,6 +85,7 @@ export const apps: AppEntry[] = [
       { q: "Can ZiriVerse recover my files if I forget my PIN?", a: "No. Your files are encrypted on your phone and we have no access to them or your PIN, so we cannot recover them." },
       { q: "Does KryptSafe connect to the internet?", a: "No. The app does not request the internet permission, so it cannot send anything off your device." },
     ],
+    privacyPath: "/privacy/kryptsafe",
     accent: "#f5b82e",
     icon: "/apps/kryptsafe.png",
     seoTitle: "KryptSafe: Encrypted Photo, Video & Document Vault for Android",
@@ -116,6 +118,7 @@ export const apps: AppEntry[] = [
       { q: "Does BillZiri need an account or internet?", a: "No. It works offline with no account. Your business data stays on your phone." },
       { q: "Is BillZiri tax advice?", a: "No. It helps you prepare invoices and summaries, but it is not a substitute for professional tax advice. Please check your GST filings with a qualified accountant." },
     ],
+    privacyPath: "/privacy/billziri",
     accent: "#7c7cff",
     icon: "/apps/billziri.png",
     seoTitle: "BillZiri: Offline GST Invoice & Billing App for India",
