@@ -16,7 +16,7 @@ export function SiteHeader() {
       <div className="relative mx-auto max-w-3xl">
         <div className="glass flex items-center justify-between rounded-full py-1.5 pl-4 pr-1.5 sm:pl-5">
           <Link href="/" className="flex items-center gap-2 py-1 font-semibold tracking-tight" aria-label={`${SITE_NAME} home`}>
-            <Image src="/icons/icon-192.png" alt="" width={28} height={28} className="rounded-lg" priority />
+            <Image src="/icons/v2/icon-192.png" alt="" width={28} height={28} className="rounded-lg" priority />
             {SITE_NAME}
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-6 text-sm text-muted sm:flex">
