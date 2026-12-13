@@ -24,27 +24,37 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+function Email({ text }: { text: string }) {
+  const parts = text.split(CONTACT_EMAIL);
+  return (
+    <>
+      {parts.map((t, i) => (
+        <span key={i}>
+          {t}
+          {i < parts.length - 1 && <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink underline underline-offset-4">{CONTACT_EMAIL}</a>}
+        </span>
+      ))}
+    </>
+  );
+}
+
+/** Renders **bold** segments and auto-links the contact email. */
+function Inline({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(/(\*\*[^*]+\*\*)/g).map((t, i) =>
+        t.startsWith("**") ? <strong key={i} className="font-semibold text-ink">{t.slice(2, -2)}</strong> : <Email key={i} text={t} />,
+      )}
+    </>
+  );
+}
+
 function Render({ b }: { b: Block }) {
-  if ("p" in b) {
-    const parts = b.p.split(CONTACT_EMAIL);
-    return (
-      <p className="mt-3 leading-relaxed text-muted">
-        {parts.map((t, i) => (
-          <span key={i}>
-            {t}
-            {i < parts.length - 1 && <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink underline underline-offset-4">{CONTACT_EMAIL}</a>}
-          </span>
-        ))}
-      </p>
-    );
-  }
+  if ("p" in b) return <p className="mt-3 leading-relaxed text-muted"><Inline text={b.p} /></p>;
   if ("ul" in b)
     return (
       <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-brand-soft">
-        {b.ul.map((li) => {
-          const m = li.match(/^\*\*([^*]+)\*\*([\s\S]*)$/);
-          return <li key={li}>{m ? <><strong className="font-semibold text-ink">{m[1]}</strong>{m[2]}</> : li}</li>;
-        })}
+        {b.ul.map((li) => <li key={li}><Inline text={li} /></li>)}
       </ul>
     );
   return (
@@ -92,7 +102,7 @@ export default async function PolicyPage({ params }: Props) {
           {p.dateLine ?? `Effective ${p.effective}`}
           {p.meta && <><br />{p.meta}</>}
         </p>
-        <p className="mt-8 text-lg leading-relaxed text-muted">{p.intro}</p>
+        <p className="mt-8 text-lg leading-relaxed text-muted"><Inline text={p.intro} /></p>
 
         {p.summary && (
           <aside className="glass mt-8 rounded-3xl p-6" aria-labelledby="short">

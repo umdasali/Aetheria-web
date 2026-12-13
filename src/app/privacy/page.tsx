@@ -7,7 +7,7 @@ import { CONTACT_EMAIL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Privacy at ZiriVerse",
-  description: "ZiriVerse apps have no accounts, no ads, no analytics and no tracking. Read how Ziri Browser, KryptSafe and BillZiri handle your data.",
+  description: "Ziri Browser, KryptSafe and BillZiri collect no data. Read how each ZiriVerse app, including the online game Aetheria: Legends Unbound, handles your information.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -17,6 +17,9 @@ const rows: Record<string, string> = {
   billziri: "No accounts or servers. Business data stays on your phone. Optional backups are encrypted with a password only you know. Purchases are handled by Google Play.",
 };
 
+const aetheria =
+  "You can play fully offline. An optional cloud account syncs your progress; passwords are handled by Supabase and crash reports go to Sentry. No third-party ads, no sale of personal data, and you can delete your account in the game.";
+
 export default function Privacy() {
   return (
     <>
@@ -24,7 +27,7 @@ export default function Privacy() {
       <div className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:pt-40">
         <h1 className="text-balance text-4xl font-semibold tracking-tight sm:text-5xl">Privacy at ZiriVerse</h1>
         <p className="mt-5 text-lg leading-relaxed text-muted">
-          Our apps are built so that we never have access to your data. None of them has accounts, advertising, analytics or crash-reporting SDKs, and we run no servers that receive your files, passwords or invoices.
+          Our utility apps are built so that we never have access to your data. Ziri Browser, KryptSafe and BillZiri have no accounts, advertising, analytics or crash-reporting SDKs, and we run no servers that receive your files, passwords or invoices. Aetheria is an online game, so it works differently: it has an optional cloud account and anonymous crash reports, described in its own policy below.
         </p>
         <ul className="mt-10 space-y-4">
           {apps.map((a) => (
@@ -38,11 +41,15 @@ export default function Privacy() {
               ) : null}
             </li>
           ))}
+          <li className="glass rounded-3xl p-6">
+            <h2 className="text-xl font-semibold">Aetheria: Legends Unbound</h2>
+            <p className="mt-2 leading-relaxed text-muted">{aetheria}</p>
+            <Link href="/privacy/aetheria" className="mt-3 inline-block py-1 text-sm font-semibold text-brand-soft hover:underline">Read the full Aetheria privacy policy</Link>
+          </li>
         </ul>
         <p className="mt-10 text-muted">
           Questions? Email <a href={`mailto:${CONTACT_EMAIL}`} className="text-ink underline underline-offset-4">{CONTACT_EMAIL}</a>.
         </p>
-        
       </div>
     </>
   );

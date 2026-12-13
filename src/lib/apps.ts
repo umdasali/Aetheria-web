@@ -148,6 +148,6 @@ export const screenshots = [
 export const homeFaqs: Faq[] = [
   { q: "What is ZiriVerse?", a: "ZiriVerse is an independent Android app developer building simple, secure apps with no accounts, no ads and no tracking: Ziri Browser, KryptSafe and BillZiri." },
   { q: "Where can I download ZiriVerse apps?", a: "On Google Play. Ziri Browser and Aetheria: Legends Unbound are available now; KryptSafe and BillZiri are coming soon." },
-  { q: "Do ZiriVerse apps collect my data?", a: "No. Our apps have no accounts, no advertising, no analytics and no crash-reporting SDKs, and we run no servers that receive your files, passwords or invoices." },
+  { q: "Do ZiriVerse apps collect my data?", a: "Our utility apps (Ziri Browser, KryptSafe and BillZiri) collect nothing: no accounts, advertising, analytics or crash reporting, and no servers receive your files, passwords or invoices. Aetheria: Legends Unbound is an online game with an optional cloud account and anonymous crash reports; its privacy policy explains exactly what is stored." },
   { q: "How do I contact ZiriVerse?", a: "Email ziriverse@gmail.com for support, bug reports or feedback." },
 ];
