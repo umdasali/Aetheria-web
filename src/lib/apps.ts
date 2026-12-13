@@ -53,7 +53,7 @@ export const apps: AppEntry[] = [
     ],
     playUrl: "https://play.google.com/store/apps/details?id=com.ziribrowser",
     privacyUrl: "https://umdasali.github.io/ziri-browser/privacy.html",
-    accent: "#2dd4bf",
+    accent: "#e54c70",
     icon: "/apps/ziri-browser.png",
     seoTitle: "Ziri Browser: Private Android Browser with Ad Blocking & Tor",
     seoDescription:
@@ -86,7 +86,7 @@ export const apps: AppEntry[] = [
       { q: "Does KryptSafe connect to the internet?", a: "No. The app does not request the internet permission, so it cannot send anything off your device." },
     ],
     privacyPath: "/privacy/kryptsafe",
-    accent: "#f5b82e",
+    accent: "#e54c70",
     icon: "/apps/kryptsafe.png",
     seoTitle: "KryptSafe: Encrypted Photo, Video & Document Vault for Android",
     seoDescription:
@@ -119,7 +119,7 @@ export const apps: AppEntry[] = [
       { q: "Is BillZiri tax advice?", a: "No. It helps you prepare invoices and summaries, but it is not a substitute for professional tax advice. Please check your GST filings with a qualified accountant." },
     ],
     privacyPath: "/privacy/billziri",
-    accent: "#7c7cff",
+    accent: "#e54c70",
     icon: "/apps/billziri.png",
     seoTitle: "BillZiri: Offline GST Invoice & Billing App for India",
     seoDescription:

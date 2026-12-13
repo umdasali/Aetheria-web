@@ -6,7 +6,7 @@ export const organizationLd = {
   "@id": abs("/#organization"),
   name: SITE_NAME,
   url: abs("/"),
-  logo: { "@type": "ImageObject", url: abs("/icons/v2/icon-512.png"), width: 512, height: 512 },
+  logo: { "@type": "ImageObject", url: abs("/icons/v3/icon-512.png"), width: 512, height: 512 },
   email: CONTACT_EMAIL,
   sameAs: [PLAY_DEV_URL],
   contactPoint: { "@type": "ContactPoint", contactType: "customer support", email: CONTACT_EMAIL, availableLanguage: ["English"] },

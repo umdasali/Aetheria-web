@@ -40,7 +40,7 @@ function Render({ b }: { b: Block }) {
   }
   if ("ul" in b)
     return (
-      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-teal">
+      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-brand-soft">
         {b.ul.map((li) => {
           const m = li.match(/^\*\*([^*]+)\*\*([\s\S]*)$/);
           return <li key={li}>{m ? <><strong className="font-semibold text-ink">{m[1]}</strong>{m[2]}</> : li}</li>;
@@ -97,7 +97,7 @@ export default async function PolicyPage({ params }: Props) {
         {p.summary && (
           <aside className="glass mt-8 rounded-3xl p-6" aria-labelledby="short">
             <h2 id="short" className="text-lg font-semibold">In short</h2>
-            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-teal">
+            <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-brand-soft">
               {p.summary.map((s) => <li key={s}>{s}</li>)}
             </ul>
           </aside>

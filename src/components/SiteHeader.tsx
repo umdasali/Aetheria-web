@@ -16,7 +16,7 @@ export function SiteHeader() {
       <div className="relative mx-auto max-w-3xl">
         <div className="glass flex items-center justify-between rounded-full py-1.5 pl-4 pr-1.5 sm:pl-5">
           <Link href="/" className="flex items-center gap-2 py-1 font-semibold tracking-tight" aria-label={`${SITE_NAME} home`}>
-            <Image src="/icons/v2/icon-192.png" alt="" width={28} height={28} className="rounded-lg" priority />
+            <Image src="/brand/mark-128.png" alt="" width={32} height={32} priority />
             {SITE_NAME}
           </Link>
           <nav aria-label="Primary" className="hidden items-center gap-6 text-sm text-muted sm:flex">
@@ -27,7 +27,7 @@ export function SiteHeader() {
             ))}
           </nav>
           <div className="flex items-center gap-1">
-            <a href={PLAY_DEV_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-ink px-4 py-2.5 text-sm font-semibold text-bg transition hover:bg-white">
+            <a href={PLAY_DEV_URL} target="_blank" rel="noopener noreferrer" className="rounded-full bg-brand px-4 py-2.5 text-sm font-semibold text-bg transition hover:brightness-110">
               Google Play
             </a>
             <MobileMenu links={links} />

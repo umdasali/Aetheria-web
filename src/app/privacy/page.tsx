@@ -32,9 +32,9 @@ export default function Privacy() {
               <h2 className="text-xl font-semibold"><Link href={`/apps/${a.slug}`} className="hover:underline">{a.name}</Link></h2>
               <p className="mt-2 leading-relaxed text-muted">{rows[a.slug]}</p>
               {a.privacyPath ? (
-                <Link href={a.privacyPath} className="mt-3 inline-block py-1 text-sm font-semibold text-teal hover:underline">Read the full {a.name} privacy policy</Link>
+                <Link href={a.privacyPath} className="mt-3 inline-block py-1 text-sm font-semibold text-brand-soft hover:underline">Read the full {a.name} privacy policy</Link>
               ) : a.privacyUrl ? (
-                <a href={a.privacyUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block py-1 text-sm font-semibold text-teal hover:underline">Read the full {a.name} privacy policy</a>
+                <a href={a.privacyUrl} target="_blank" rel="noopener noreferrer" className="mt-3 inline-block py-1 text-sm font-semibold text-brand-soft hover:underline">Read the full {a.name} privacy policy</a>
               ) : null}
             </li>
           ))}

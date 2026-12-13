@@ -61,17 +61,17 @@ export default async function AppPage({ params }: Props) {
             </nav>
             <div className={`grid items-center gap-12 ${app.slug === "ziri-browser" ? "lg:grid-cols-[1.2fr_0.8fr]" : ""}`}>
               <div>
-                <Image src={app.icon} alt={`${app.name} app icon`} width={88} height={88} priority className="rounded-[1.4rem] shadow-xl" style={{ boxShadow: `0 10px 40px ${app.accent}44` }} />
-                <span className="mt-6 inline-block rounded-full px-3 py-1 text-xs font-medium" style={{ background: live ? "rgb(52 211 153 / .15)" : `${app.accent}26`, color: live ? "#6ee7b7" : app.accent }}>
+                <Image src={app.icon} alt={`${app.name} app icon`} width={88} height={88} priority className="rounded-[1.4rem] shadow-xl" style={{ boxShadow: "0 10px 40px rgb(0 0 0 / .45)" }} />
+                <span className="mt-6 inline-block rounded-full px-3 py-1 text-xs font-medium" style={{ background: live ? "rgb(52 211 153 / .15)" : `${app.accent}26`, color: live ? "#6ee7b7" : "var(--brand-soft)" }}>
                   {live ? "Live on Google Play" : "Coming soon"}
                 </span>
                 <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-6xl">{app.name}</h1>
                 <p className="mt-4 max-w-2xl text-balance text-lg text-muted sm:text-xl">{app.tagline}</p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   {live && app.playUrl ? (
-                    <a href={app.playUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-bg transition hover:bg-white">Get it on Google Play <Arrow /></a>
+                    <a href={app.playUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-bg transition hover:brightness-110">Get it on Google Play <Arrow /></a>
                   ) : (
-                    <a href={`mailto:${CONTACT_EMAIL}?subject=Notify me: ${app.name}`} className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-bg transition hover:bg-white">Notify me at launch <Arrow /></a>
+                    <a href={`mailto:${CONTACT_EMAIL}?subject=Notify me: ${app.name}`} className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-bg transition hover:brightness-110">Notify me at launch <Arrow /></a>
                   )}
                   {app.privacyPath && (
                     <Link href={app.privacyPath} className="glass inline-flex items-center rounded-full px-6 py-3.5 font-semibold transition hover:bg-white/10">Privacy policy</Link>

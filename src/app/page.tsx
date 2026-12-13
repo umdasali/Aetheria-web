@@ -36,13 +36,13 @@ export default function Home() {
       {/* HERO */}
       <section className="relative isolate overflow-hidden pb-20 pt-28 sm:pb-28 sm:pt-40">
         <div aria-hidden className="grid-bg absolute inset-0 -z-10" />
-        <div aria-hidden className="absolute -left-24 top-0 -z-10 size-72 rounded-full bg-teal/25 blur-[90px] sm:-left-32 sm:size-[520px] sm:blur-[120px]" />
-        <div aria-hidden className="absolute -right-24 top-24 -z-10 size-72 rounded-full bg-indigo/25 blur-[90px] sm:-right-24 sm:size-[480px] sm:blur-[120px]" />
+        <div aria-hidden className="absolute -left-24 top-0 -z-10 size-72 rounded-full bg-brand/25 blur-[90px] sm:-left-32 sm:size-[520px] sm:blur-[120px]" />
+        <div aria-hidden className="absolute -right-24 top-24 -z-10 size-72 rounded-full bg-brand-deep/30 blur-[90px] sm:-right-24 sm:size-[480px] sm:blur-[120px]" />
 
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-5 lg:grid-cols-[1.1fr_0.9fr]">
           <div>
             <p className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-medium text-muted">
-              <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-teal opacity-70" /><span className="relative inline-flex size-2 rounded-full bg-teal" /></span>
+              <span className="relative flex size-2"><span className="absolute inline-flex size-full animate-ping rounded-full bg-brand opacity-70" /><span className="relative inline-flex size-2 rounded-full bg-brand" /></span>
               Ziri Browser is live on Google Play
             </p>
             <h1 className="mt-6 text-balance text-[2.6rem] font-semibold leading-[1.04] tracking-tight sm:text-7xl">
@@ -52,7 +52,7 @@ export default function Home() {
               ZiriVerse builds simple, secure Android apps. Browse, protect your media and manage billing, with no accounts, no ads and no tracking.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={browser.playUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 font-semibold text-bg shadow-lg shadow-teal/20 transition hover:bg-white">
+              <a href={browser.playUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 font-semibold text-bg shadow-lg shadow-brand/25 transition hover:brightness-110">
                 Get Ziri Browser <Arrow />
               </a>
               <Link href="/#apps" className="glass inline-flex items-center rounded-full px-6 py-3.5 font-semibold transition hover:bg-white/10">
@@ -70,7 +70,7 @@ export default function Home() {
           </div>
 
           <div className="relative mx-auto h-[420px] w-full max-w-[400px] min-[420px]:h-[520px] min-[420px]:max-w-[440px] sm:h-[620px] sm:max-w-[480px]">
-            <div aria-hidden className="absolute inset-x-10 bottom-0 top-10 rounded-full bg-gradient-to-b from-teal/25 to-indigo/25 blur-3xl" />
+            <div aria-hidden className="absolute inset-x-10 bottom-0 top-10 rounded-full bg-gradient-to-b from-brand/25 to-brand-deep/25 blur-3xl" />
             <div className="absolute left-0 top-14 w-[42%] -rotate-[8deg]">
               <Phone src={screenshots[2].src} alt={screenshots[2].alt} sizes="(min-width:1024px) 210px, 40vw" className="animate-float [animation-delay:-2s]" />
             </div>
@@ -96,17 +96,17 @@ export default function Home() {
       {/* APPS */}
       <section id="apps" className="cv mx-auto max-w-6xl scroll-mt-24 px-5 py-20 sm:py-28">
         <Reveal>
-          <p className="text-sm font-medium uppercase tracking-widest text-teal">The apps</p>
+          <p className="text-sm font-medium uppercase tracking-widest text-brand-soft">The apps</p>
           <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">One live today. Two more on the way.</h2>
         </Reveal>
 
         <div className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-6">
           <Reveal className="lg:col-span-4">
-            <Spotlight glow="rgb(45 212 191 / 0.2)" className="glass h-full rounded-[2rem] p-6 sm:p-10">
+            <Spotlight glow="rgb(229 76 112 / 0.2)" className="glass h-full rounded-[2rem] p-6 sm:p-10">
               <article className="grid items-center gap-8 sm:grid-cols-[1fr_200px]">
                 <div>
                   <div className="flex items-center gap-4">
-                    <Image src={browser.icon} alt="Ziri Browser app icon" width={64} height={64} className="rounded-2xl shadow-lg shadow-teal/30" />
+                    <Image src={browser.icon} alt="Ziri Browser app icon" width={64} height={64} className="rounded-2xl shadow-lg shadow-black/40" />
                     <div>
                       <h3 className="text-2xl font-semibold"><Link href={`/apps/${browser.slug}`} className="hover:underline">{browser.name}</Link></h3>
                       <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-xs font-medium text-emerald-300"><span className="size-1.5 rounded-full bg-emerald-400" /> Live on Google Play</span>
@@ -118,7 +118,7 @@ export default function Home() {
                     {browser.chips.map((f) => <li key={f} className="rounded-full border border-line px-3 py-1">{f}</li>)}
                   </ul>
                   <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-2">
-                    <a href={browser.playUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-teal px-5 py-3 text-sm font-semibold text-black transition hover:brightness-110">Download <Arrow /></a>
+                    <a href={browser.playUrl} target="_blank" rel="noopener noreferrer" className="group inline-flex items-center gap-2 rounded-full bg-brand px-5 py-3 text-sm font-semibold text-bg transition hover:brightness-110">Download <Arrow /></a>
                     <Link href={`/apps/${browser.slug}`} className="py-2 text-sm text-muted underline-offset-4 hover:text-ink hover:underline">Learn more<span className="sr-only"> about {browser.name}</span></Link>
                   </div>
                 </div>
@@ -132,11 +132,11 @@ export default function Home() {
               <Spotlight glow={`${a.accent}33`} className="glass h-full rounded-[2rem] p-6 sm:p-8">
                 <article>
                   <Image src={a.icon} alt={`${a.name} app icon`} width={64} height={64} className="rounded-2xl" />
-                  <span className="mt-5 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${a.accent}26`, color: a.accent }}>Coming soon</span>
+                  <span className="mt-5 inline-block rounded-full px-2.5 py-0.5 text-xs font-medium" style={{ background: `${a.accent}26`, color: "var(--brand-soft)" }}>Coming soon</span>
                   <h3 className="mt-3 text-2xl font-semibold"><Link href={`/apps/${a.slug}`} className="hover:underline">{a.name}</Link></h3>
                   <p className="mt-2 font-medium leading-snug">{a.tagline}</p>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{a.summary}</p>
-                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold" style={{ color: a.accent }}>
+                  <div className="mt-6 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold" style={{ color: "var(--brand-soft)" }}>
                     <Link href={`/apps/${a.slug}`} className="group inline-flex items-center gap-2 py-2">Learn more<span className="sr-only"> about {a.name}</span> <Arrow /></Link>
                     <a href={`mailto:${CONTACT_EMAIL}?subject=Notify me: ${a.name}`} className="py-2 underline-offset-4 hover:underline">Notify me<span className="sr-only"> when {a.name} launches</span></a>
                   </div>
@@ -162,7 +162,7 @@ export default function Home() {
       <section id="showcase" className="cv relative scroll-mt-24 overflow-hidden border-y border-line bg-surface py-20 sm:py-28">
         <div className="relative mx-auto max-w-6xl px-5">
           <Reveal>
-            <p className="text-sm font-medium uppercase tracking-widest text-teal">Ziri Browser</p>
+            <p className="text-sm font-medium uppercase tracking-widest text-brand-soft">Ziri Browser</p>
             <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Fast. Private. Beautiful.</h2>
             <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">Fingerprint protection, an on-device password manager, reader view and a full-featured video player, in 22 languages.</p>
           </Reveal>
@@ -177,7 +177,7 @@ export default function Home() {
       {/* PRINCIPLES */}
       <section className="cv mx-auto max-w-6xl px-5 py-20 sm:py-28">
         <Reveal>
-          <p className="text-sm font-medium uppercase tracking-widest text-teal">How we build</p>
+          <p className="text-sm font-medium uppercase tracking-widest text-brand-soft">How we build</p>
           <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Privacy isn&apos;t a feature. It&apos;s the default.</h2>
         </Reveal>
         <ul className="mt-10 grid gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
@@ -185,7 +185,7 @@ export default function Home() {
             <li key={n}>
               <Reveal delay={i * 0.06} className="h-full">
                 <div className="glass h-full rounded-3xl p-6">
-                  <span className="text-sm font-medium tabular-nums text-teal">{n}</span>
+                  <span className="text-sm font-medium tabular-nums text-brand-soft">{n}</span>
                   <h3 className="mt-5 text-lg font-semibold">{t}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-muted">{d}</p>
                 </div>
@@ -198,7 +198,7 @@ export default function Home() {
       {/* FAQ */}
       <section id="faq" className="cv mx-auto max-w-3xl scroll-mt-24 px-5 pb-20 sm:pb-28">
         <Reveal>
-          <p className="text-sm font-medium uppercase tracking-widest text-teal">FAQ</p>
+          <p className="text-sm font-medium uppercase tracking-widest text-brand-soft">FAQ</p>
           <h2 className="mt-3 mb-8 text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Common questions</h2>
           <Faq items={homeFaqs} />
         </Reveal>
@@ -207,11 +207,11 @@ export default function Home() {
       {/* CTA */}
       <section className="cv mx-auto max-w-6xl px-5 pb-20 sm:pb-28">
         <Reveal>
-          <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-teal/20 via-surface to-indigo/20 p-8 text-center sm:rounded-[2.5rem] sm:p-16">
+          <div className="relative isolate overflow-hidden rounded-[2rem] border border-line bg-gradient-to-br from-brand/20 via-surface to-brand-deep/20 p-8 text-center sm:rounded-[2.5rem] sm:p-16">
             <div aria-hidden className="grid-bg absolute inset-0 -z-10 opacity-60" />
             <h2 className="mx-auto max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Questions, feedback, or ideas?</h2>
             <p className="mx-auto mt-4 max-w-lg text-muted">We read every message. Say hello, report a bug, or tell us what to build next.</p>
-            <a href={`mailto:${CONTACT_EMAIL}`} className="group mt-8 inline-flex max-w-full items-center gap-2 break-all rounded-full bg-ink px-6 py-3.5 font-semibold text-bg transition hover:bg-white">{CONTACT_EMAIL} <Arrow /></a>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="group mt-8 inline-flex max-w-full items-center gap-2 break-all rounded-full bg-brand px-6 py-3.5 font-semibold text-bg transition hover:brightness-110">{CONTACT_EMAIL} <Arrow /></a>
           </div>
         </Reveal>
       </section>
