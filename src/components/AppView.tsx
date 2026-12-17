@@ -10,14 +10,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { appLd, breadcrumbLd, faqLd, graph } from "@/lib/schema";
 import { CONTACT_EMAIL } from "@/lib/site";
 
-type Props = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() {
-  return apps.map((a) => ({ slug: a.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const app = getApp((await params).slug);
+export function appMetadata(slug: string): Metadata {
+  const app = getApp(slug);
   if (!app) return {};
   const url = `/apps/${app.slug}`;
   return {
@@ -30,8 +24,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function AppPage({ params }: Props) {
-  const app = getApp((await params).slug);
+export function AppView({ slug }: { slug: string }) {
+  const app = getApp(slug);
   if (!app) notFound();
   const live = app.status === "live";
   const others = apps.filter((a) => a.slug !== app.slug);
@@ -84,7 +78,7 @@ export default async function AppPage({ params }: Props) {
               {app.slug === "ziri-browser" && (
                 <div className="relative mx-auto flex w-full max-w-[420px] justify-center gap-4">
                   <Phone src={screenshots[0].src} alt={screenshots[0].alt} priority sizes="(min-width:1024px) 220px, 42vw" className="w-[46%]" />
-                  <Phone src={screenshots[2].src} alt={screenshots[2].alt} sizes="(min-width:1024px) 220px, 42vw" className="mt-10 w-[46%]" />
+                  <Phone src={screenshots[2].src} alt={screenshots[2].alt} sizes="(min-width:1024px) 220px, 42vw" eager className="mt-10 w-[46%]" />
                 </div>
               )}
             </div>
@@ -95,6 +89,31 @@ export default async function AppPage({ params }: Props) {
           <h2 id="about" className="text-2xl font-semibold tracking-tight sm:text-3xl">About {app.name}</h2>
           {app.paragraphs.map((p) => <p key={p} className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{p}</p>)}
         </section>
+
+        {app.highlights && (
+          <section className="mx-auto max-w-6xl px-5 pb-16 sm:pb-24" aria-labelledby="why">
+            <h2 id="why" className="text-2xl font-semibold tracking-tight sm:text-3xl">Why {app.name}</h2>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2">
+              {app.highlights.map((h) => (
+                <li key={h.title} className="glass rounded-3xl p-6 sm:p-8">
+                  <p className="text-xs font-semibold uppercase tracking-widest text-brand-soft">{h.label}</p>
+                  <h3 className="mt-3 text-xl font-semibold tracking-tight">{h.title}</h3>
+                  <p className="mt-3 leading-relaxed text-muted">{h.body}</p>
+                  {h.stats && (
+                    <dl className="mt-6 grid grid-cols-2 gap-3">
+                      {h.stats.map((st) => (
+                        <div key={st.label} className="rounded-2xl border border-line bg-white/[0.03] p-4">
+                          <dd className="text-3xl font-semibold tabular-nums tracking-tight">{st.value}</dd>
+                          <dt className="mt-1 text-xs text-muted">{st.label}</dt>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <section className="mx-auto max-w-6xl px-5 pb-16 sm:pb-24" aria-labelledby="features">
           <h2 id="features" className="text-2xl font-semibold tracking-tight sm:text-3xl">Features</h2>
@@ -107,6 +126,17 @@ export default async function AppPage({ params }: Props) {
             ))}
           </ul>
         </section>
+
+        {app.limits && (
+          <section className="mx-auto max-w-3xl px-5 pb-16 sm:pb-24" aria-labelledby="limits">
+            <div className="glass rounded-3xl p-6 sm:p-8">
+              <h2 id="limits" className="text-xl font-semibold tracking-tight">Honest about limits</h2>
+              <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted marker:text-brand-soft">
+                {app.limits.map((l) => <li key={l}>{l}</li>)}
+              </ul>
+            </div>
+          </section>
+        )}
 
         {app.slug === "ziri-browser" && (
           <section className="border-y border-line bg-surface py-16 sm:py-20" aria-labelledby="shots">

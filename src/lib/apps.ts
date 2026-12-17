@@ -9,6 +9,8 @@ export type AppEntry = {
   features: { title: string; body: string }[];
   chips: string[];
   faqs: Faq[];
+  highlights?: { label: string; title: string; body: string; stats?: { value: string; label: string }[] }[];
+  limits?: string[];
   playUrl?: string;
   privacyUrl?: string;
   privacyPath?: string;
@@ -26,27 +28,65 @@ export const apps: AppEntry[] = [
     name: "Ziri Browser",
     status: "live",
     tagline: "Private browser with ad blocking, Tor tabs, a password vault and video player.",
-    summary: "No accounts, no ads, no analytics. What you do on your phone stays on your phone.",
+    summary: "Built-in ad and pop-up blocking, Tor tabs, video download and an on-device password manager. No accounts, no ads, no analytics.",
     paragraphs: [
       "Ziri Browser is a fast, private web browser for Android that keeps what you do on your phone, on your phone. There are no accounts, no ads, no analytics and no crash reporting. The developer collects nothing.",
-      "It blocks ads and trackers, reduces browser fingerprinting, opens Tor tabs, remembers your logins in an encrypted on-device password manager and plays video with a full-featured built-in player.",
+      "It blocks ads, pop-ups and fake alerts, reduces browser fingerprinting, opens Tor tabs right next to your normal tabs, saves videos with a floating button, and remembers your logins in an encrypted on-device password manager.",
+    ],
+    highlights: [
+      {
+        label: "Ad blocking",
+        title: "Ad blocking, built in",
+        body: "Blocks ads, pop-ups, fake \"Verify you are human\" boxes and tab hijacks, and collapses the empty gaps they leave behind. Made with streaming and anime sites in mind.",
+      },
+      {
+        label: "Tor",
+        title: "Tor without a separate app",
+        body: "Open a Tor tab right next to your normal and private tabs. Bridges are supported for networks that block Tor, and a \"New identity\" option is built in.",
+      },
+      {
+        label: "Video",
+        title: "Save videos from the page",
+        body: "A small floating button appears when a page has a video you can save. If it is in your way, drag it somewhere else.",
+      },
+      {
+        label: "Performance",
+        title: "Benchmarked",
+        body: "Ziri Browser runs on Android's built-in WebView and scores well on two widely used browser benchmarks. Results vary by device.",
+        stats: [
+          { value: "89.08", label: "JetStream 3" },
+          { value: "8.15", label: "BrowsingBench" },
+        ],
+      },
     ],
     features: [
-      { title: "Ad & tracker blocking", body: "See how many ads and trackers were blocked on each page, with a per-site switch." },
+      { title: "Ad, pop-up & tracker blocking", body: "Blocks ads, pop-ups, fake alerts and tab hijacks, and collapses the gaps they leave. See what was blocked on each page, with a per-site switch." },
+      { title: "Tor tabs", body: "A Tor tab next to your normal tabs, with bridge support for networks that block Tor and a \"New identity\" option. Slower than normal tabs, by design." },
+      { title: "Normal, private & Tor tabs", body: "Switch between all three side by side. Private tabs keep no history, cache or saved logins." },
       { title: "Fingerprint protection", body: "Makes it harder for sites to recognise your device." },
-      { title: "Tor tabs", body: "Open a tab that sends its traffic through the Tor network. Slower than normal tabs, by design." },
-      { title: "Private tabs", body: "Keep no history, cache or saved logins for the tabs you choose." },
-      { title: "HTTPS-first", body: "Optional HTTPS-only mode and a warning before any insecure page." },
-      { title: "Clean links", body: "Tracking parameters such as utm_ and fbclid are removed from links you open." },
-      { title: "Password manager", body: "Encrypted with a key in your phone's secure hardware, unlocked by fingerprint, face or screen lock. Never uploaded." },
-      { title: "Reader view", body: "Turn any article into a clean page. Pick text size, serif or sans-serif, and light, sepia or dark." },
+      { title: "HTTPS-first & clean links", body: "Optional HTTPS-only mode, a warning before any insecure page, and tracking parameters such as utm_ and fbclid stripped from links you open." },
+      { title: "Password manager", body: "Built in, encrypted with a key in your phone's secure hardware and unlocked by fingerprint, face or screen lock. Never uploaded." },
+      { title: "Video download", body: "A floating button appears when a page has a video you can save. Drag it out of the way when you don't need it." },
       { title: "Built-in video player", body: "Swipe to seek, brightness and volume gestures, playback speed, subtitles, audio tracks, sleep timer and picture-in-picture." },
+      { title: "Reader mode", body: "Turn any article into a clean page. Pick text size, serif or sans-serif, and light, sepia or dark." },
+      { title: "QR scanner & voice search", body: "Scan a QR code or search with your voice, straight from the browser." },
+      { title: "Wallpapers & themes", body: "Make it yours with wallpapers, colour themes and light and dark modes." },
       { title: "22 languages", body: "Including right-to-left languages such as Arabic, Urdu and Persian." },
     ],
-    chips: ["Tracker blocking", "Tor tabs", "HTTPS-first", "Reader view", "PiP video"],
+    limits: [
+      "Ad blocking is strong but not total: YouTube ads are not handled yet, and some first-party promos can still appear.",
+      "Ziri reduces tracking and fingerprinting, but it cannot make you anonymous on its own.",
+      "Tor tabs are slower than normal tabs, and some websites work less well when protections are on.",
+      "Sync across devices and page translation are not available yet.",
+    ],
+    chips: ["Ad & pop-up blocking", "Tor tabs", "Video download", "Reader mode", "Password manager"],
     faqs: [
       { q: "Is Ziri Browser free?", a: "Yes. You can download Ziri Browser free from Google Play. It shows no ads. The Play listing notes optional in-app purchases." },
       { q: "Does Ziri Browser collect my data?", a: "No. There are no accounts, no ads, no analytics and no crash reporting. The developer collects nothing." },
+      { q: "Does Ziri Browser block every ad?", a: "No. It blocks ads, pop-ups, fake alerts and tab hijacks, but YouTube ads are not handled yet and some first-party promos can still show. We would rather tell you than overpromise." },
+      { q: "Can I use Tor tabs and normal tabs at the same time?", a: "Yes. A Tor tab opens next to your normal and private tabs, so you don't need a separate app. Bridges are supported for networks that block Tor, and a \"New identity\" option is built in." },
+      { q: "Can Ziri Browser download videos?", a: "Yes. When a page has a video you can save, a small floating button appears. You can drag it out of the way." },
+      { q: "How does Ziri Browser perform?", a: "It scores 89.08 on JetStream 3 and 8.15 on BrowsingBench. It uses Android's built-in WebView engine, so everyday page-loading speed is in line with other browsers built on it." },
       { q: "Does Ziri Browser make me anonymous?", a: "Not on its own. It reduces tracking and fingerprinting, and Tor tabs route traffic through the Tor network, but it cannot make you fully anonymous. Tor tabs are slower, and some sites work less well with protections on." },
       { q: "Where are my saved passwords stored?", a: "Only on your device, encrypted with a key held in your phone's secure hardware. They are never uploaded." },
       { q: "Which Android versions are supported?", a: "Android 10 (API 29) and newer." },
@@ -57,8 +97,8 @@ export const apps: AppEntry[] = [
     icon: "/apps/ziri-browser.png",
     seoTitle: "Ziri Browser: Private Android Browser with Ad Blocking & Tor",
     seoDescription:
-      "Ziri Browser is a private Android browser with ad and tracker blocking, Tor tabs, an on-device password manager and a built-in video player. No accounts, no ads, no analytics.",
-    keywords: ["private browser android", "ad blocker browser", "tor browser android", "browser with password manager", "fingerprint protection browser", "Ziri Browser"],
+      "Ziri Browser is a private Android browser with built-in ad and pop-up blocking, Tor tabs with bridge support, video download, an on-device password manager and a built-in video player. No accounts, no analytics.",
+    keywords: ["private browser android", "browser with built-in ad blocker", "pop-up blocker browser", "tor tabs android", "browser with video downloader", "browser with password manager", "fingerprint protection browser", "Ziri Browser"],
     schemaCategory: "CommunicationApplication",
   },
   {

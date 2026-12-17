@@ -2,18 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
-import { getPolicy, policies, type Block } from "@/lib/policies";
+import { getPolicy, type Block } from "@/lib/policies";
 import { breadcrumbLd, graph } from "@/lib/schema";
 import { abs, CONTACT_EMAIL } from "@/lib/site";
 
-type Props = { params: Promise<{ slug: string }> };
-
-export function generateStaticParams() {
-  return policies.map((p) => ({ slug: p.slug }));
-}
-
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = getPolicy((await params).slug);
+export function policyMetadata(slug: string): Metadata {
+  const p = getPolicy(slug);
   if (!p) return {};
   return {
     title: p.title,
@@ -76,8 +70,8 @@ function Render({ b }: { b: Block }) {
   );
 }
 
-export default async function PolicyPage({ params }: Props) {
-  const p = getPolicy((await params).slug);
+export function PolicyView({ slug }: { slug: string }) {
+  const p = getPolicy(slug);
   if (!p) notFound();
   return (
     <>

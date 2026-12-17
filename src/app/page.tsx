@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const chips = ["Ad & tracker blocking", "Tor tabs", "AES-256-GCM vault", "GST invoicing", "Password manager", "No accounts", "Offline-first", "Reader view", "Picture-in-picture", "Argon2id", "22 languages", "Encrypted backups"];
+const chips = ["Ad & pop-up blocking", "Tor tabs", "Video download", "AES-256-GCM vault", "GST invoicing", "Password manager", "No accounts", "Offline-first", "Reader mode", "QR & voice search", "Argon2id", "22 languages", "Encrypted backups"];
 const stats = [["0", "ads"], ["0", "trackers"], ["0", "accounts needed"], ["22", "languages"]];
 const principles = [
   ["01", "No accounts", "Install and use. Nothing to sign up for or log into."],
@@ -72,13 +72,13 @@ export default function Home() {
           <div className="relative mx-auto h-[420px] w-full max-w-[400px] min-[420px]:h-[520px] min-[420px]:max-w-[440px] sm:h-[620px] sm:max-w-[480px]">
             <div aria-hidden className="absolute inset-x-10 bottom-0 top-10 rounded-full bg-gradient-to-b from-brand/25 to-brand-deep/25 blur-3xl" />
             <div className="absolute left-0 top-14 w-[42%] -rotate-[8deg]">
-              <Phone src={screenshots[2].src} alt={screenshots[2].alt} sizes="(min-width:1024px) 210px, 40vw" className="animate-float [animation-delay:-2s]" />
+              <Phone src={screenshots[2].src} alt={screenshots[2].alt} sizes="(min-width:1024px) 210px, 40vw" eager className="animate-float [animation-delay:-2s]" />
             </div>
             <div className="absolute left-1/2 top-0 z-10 w-[48%] -translate-x-1/2">
               <Phone src={screenshots[0].src} alt={screenshots[0].alt} sizes="(min-width:1024px) 240px, 46vw" priority className="animate-float" />
             </div>
             <div className="absolute right-0 top-20 w-[42%] rotate-[8deg]">
-              <Phone src={screenshots[4].src} alt={screenshots[4].alt} sizes="(min-width:1024px) 210px, 40vw" className="animate-float [animation-delay:-4s]" />
+              <Phone src={screenshots[4].src} alt={screenshots[4].alt} sizes="(min-width:1024px) 210px, 40vw" eager className="animate-float [animation-delay:-4s]" />
             </div>
           </div>
         </div>
@@ -164,7 +164,7 @@ export default function Home() {
           <Reveal>
             <p className="text-sm font-medium uppercase tracking-widest text-brand-soft">Ziri Browser</p>
             <h2 className="mt-3 max-w-2xl text-balance text-3xl font-semibold tracking-tight sm:text-5xl">Fast. Private. Beautiful.</h2>
-            <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">Fingerprint protection, an on-device password manager, reader view and a full-featured video player, in 22 languages.</p>
+            <p className="mt-4 max-w-2xl text-base text-muted sm:text-lg">Built-in ad and pop-up blocking, Tor tabs next to your normal tabs, video download, an on-device password manager and a full-featured video player, in 22 languages.</p>
           </Reveal>
         </div>
         <div className="relative mt-10 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-8 [scrollbar-width:none] sm:mt-14 sm:gap-6 sm:px-[max(1.25rem,calc((100vw-72rem)/2+1.25rem))]">

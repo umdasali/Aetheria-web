@@ -43,6 +43,7 @@ export const appLd = (app: AppEntry) => ({
   image: abs(app.icon),
   operatingSystem: "Android",
   applicationCategory: app.schemaCategory,
+  featureList: app.features.map((f) => f.title),
   inLanguage: "en",
   author: { "@id": abs("/#organization") },
   publisher: { "@id": abs("/#organization") },
